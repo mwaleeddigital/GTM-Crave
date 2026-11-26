@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.env
+data/carve.duckdb*
+data/out/
+data/books_after.json

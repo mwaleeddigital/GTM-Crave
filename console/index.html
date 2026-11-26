@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8; --surface: #ffffff; --sunk: #eceef2; --ink: #14171f; --ink2: #434957; --muted: #707686; --rule: #dfe2e8;
+  --accent: #00738c; --accent-ink: #005b6f; --accent-soft: #dcf0f4; --before: #b4bac6;
+  --warn: #9a5a00; --warn-soft: #fbecd2; --bad: #b42318; --bad-soft: #fbe2df; --good: #1d7a3e; --good-soft: #def3e4;
+  --sans: "Schibsted Grotesk", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --bg: #0f1218; --surface: #171b23; --sunk: #1f2430; --ink: #e8eaf0; --ink2: #b8bdca; --muted: #8a90a0; --rule: #2a303d;
+  --accent: #3fb6cf; --accent-ink: #7fd0e1; --accent-soft: #123640; --before: #4a5263;
+  --warn: #e2a64a; --warn-soft: #3a2a10; --bad: #f08a7e; --bad-soft: #3d1a17; --good: #6fcf8e; --good-soft: #15321f;
+}}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1218; --surface: #171b23; --sunk: #1f2430; --ink: #e8eaf0; --ink2: #b8bdca; --muted: #8a90a0; --rule: #2a303d;
+  --accent: #3fb6cf; --accent-ink: #7fd0e1; --accent-soft: #123640; --before: #4a5263;
+  --warn: #e2a64a; --warn-soft: #3a2a10; --bad: #f08a7e; --bad-soft: #3d1a17; --good: #6fcf8e; --good-soft: #15321f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+.mono { font-family: var(--mono); font-size: .85em; white-space: nowrap; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
+.bar-in { max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 28px; height: 58px; }
+.logo { font-weight: 700; font-size: 18px; letter-spacing: -.02em; display: flex; align-items: center; gap: 9px; }
+.logo svg { display: block; }
+nav.tabs { display: flex; gap: 2px; overflow-x: auto; flex: 1; }
+nav.tabs a { text-decoration: none; color: var(--ink2); padding: 7px 12px; border-radius: 8px; white-space: nowrap; font-size: 14px; transition: background .2s var(--ease), color .2s var(--ease); }
+nav.tabs a:hover { background: var(--sunk); color: var(--ink); }
+nav.tabs a[aria-current="page"] { color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); font-weight: 600; }
+.theme { border: 1px solid var(--rule); background: var(--surface); border-radius: 8px; padding: 5px 10px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+
+main { max-width: 1280px; margin: 0 auto; padding: 40px 32px 90px; }
+h1 { font-size: 36px; line-height: 1.1; letter-spacing: -.025em; font-weight: 600; margin: 0 0 12px; max-width: 24ch; }
+h2 { font-size: 18px; letter-spacing: -.01em; font-weight: 600; margin: 0 0 4px; }
+h3 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+.lede { color: var(--ink2); max-width: 70ch; margin: 0 0 30px; font-size: 16px; }
+.block { margin-top: 36px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 72ch; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kpi .v { font-size: 26px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.kpi .v s { color: var(--muted); font-weight: 400; font-size: 17px; text-decoration-thickness: 1px; }
+.kpi .l { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.pill { display: inline-flex; align-items: center; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.pill.good { background: var(--good-soft); color: var(--good); } .pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); } .pill.plain { background: var(--sunk); color: var(--ink2); }
+.pill.acc { background: var(--accent-soft); color: var(--accent-ink); }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; padding: 8px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+.r { text-align: right; }
+.wrap { overflow-x: auto; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+input[type=search], select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 11px; }
+input[type=search] { min-width: 240px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip { border: 1px solid var(--rule); background: var(--surface); border-radius: 8px; padding: 6px 11px; font-size: 13px; cursor: pointer; transition: all .2s var(--ease); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.pager button { border: 1px solid var(--rule); background: var(--surface); border-radius: 7px; padding: 4px 10px; cursor: pointer; }
+.pager button:disabled { opacity: .4; cursor: default; }
+
+/* the carve chart: every rep's potential before (grey) and after (accent), grouped by cell */
+.carve { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 26px; }
+.cell h4 { margin: 0 0 8px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; }
+.cell h4 span { color: var(--muted); font-weight: 400; }
+.rep { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; height: 20px; font-size: 12px; }
+.rep .nm { color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rep .track { position: relative; height: 20px; }
+.rep .ln { position: absolute; top: 9.5px; height: 1px; background: var(--rule); }
+.rep .b, .rep .a { position: absolute; top: 5px; width: 10px; height: 10px; border-radius: 50%; margin-left: -5px; }
+.rep .b { background: var(--before); }
+.rep .a { background: var(--accent); box-shadow: 0 0 0 2px var(--surface); }
+.rep .avg { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--muted); opacity: .6; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink2); align-items: center; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+.bars { display: flex; flex-direction: column; gap: 7px; }
+.bar { display: grid; grid-template-columns: 210px 1fr 64px; gap: 12px; align-items: center; font-size: 13px; }
+.bar .t { height: 10px; background: var(--sunk); border-radius: 3px; overflow: hidden; position: relative; }
+.bar .f { height: 100%; background: var(--accent); border-radius: 0 3px 3px 0; transform-origin: left; animation: grow .7s var(--ease) both; }
+.bar .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink2); }
+@keyframes grow { from { transform: scaleX(0); } }
+.note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.rule-row { display: grid; grid-template-columns: 30px 1fr 90px; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.rule-row:last-child { border-bottom: 0; }
+.rule-row .ix { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
+.rule-row p { margin: 2px 0 0; font-size: 13px; color: var(--ink2); }
+.rule-row .n { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.slack { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; background: var(--surface); }
+.slack .who { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.slack b { display: block; margin: 4px 0 6px; font-size: 14px; }
+.slack ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink2); }
+.slack .ns { margin-top: 8px; font-size: 13px; }
+.capacity { height: 14px; border-radius: 4px; background: var(--sunk); overflow: hidden; display: flex; }
+.capacity div { height: 100%; border-right: 2px solid var(--surface); }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .12s; z-index: 10; max-width: 280px; }
+.view { animation: in .4s var(--ease) both; }
+@keyframes in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 980px) {
+  .bar-in { padding: 0 16px; gap: 14px; } main { padding: 26px 16px 60px; }
+  .g2, .g3, .g4, .g5, .carve { grid-template-columns: 1fr; }
+  .g4.kpis, .g5.kpis { grid-template-columns: 1fr 1fr; }
+  .bar { grid-template-columns: 120px 1fr 52px; }
+  h1 { font-size: 27px; }
+  .theme { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar-in">
+  <div class="logo"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="2" fill="var(--accent)"/><rect x="11" y="1" width="8" height="8" rx="2" fill="var(--before)"/><rect x="1" y="11" width="8" height="8" rx="2" fill="var(--before)"/><rect x="11" y="11" width="8" height="8" rx="2" fill="var(--accent)"/></svg>Carve</div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#books">Books</a><a href="#roe">Rules of engagement</a><a href="#pipeline">Pipeline</a><a href="#moments">Moments</a><a href="#intake">Intake</a>
+  </nav>
+  <button class="theme" id="theme">Switch theme</button>
+</div></header>
+<main id="main"></main>
+<div class="tip" id="tip"></div>
+<script src="snapshot.js"></script>
+<script>
+const S = window.__SNAPSHOT__, R = S.report;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = v => v == null ? "" : String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const fmt = (n, d = 0) => n == null ? "—" : Number(n).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const usd = n => n == null ? "—" : n >= 1e6 ? "$" + (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? "$" + Math.round(n / 1e3) + "k" : "$" + fmt(n);
+const pct = (n, d = 0) => (n * 100).toFixed(d) + "%";
+const REP = Object.fromEntries(S.reps.map(r => [r.rep_id, r]));
+const ACC = Object.fromEntries(S.accounts.map(a => [a.id, a]));
+const who = id => id ? (REP[id] ? REP[id].name : id) : "nobody";
+
+(() => {
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("carve-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  $("#theme").onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("carve-theme", root.dataset.theme); } catch (e) {}
+  };
+})();
+const tip = $("#tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.textContent = t.dataset.tip; tip.style.opacity = 1;
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY + 14) + "px";
+});
+function bars(items, { unit = "", digits = 0, max, color } = {}) {
+  const m = max || Math.max(...items.map(i => i.v), 1);
+  return `<div class="bars">${items.map(i => `<div class="bar" data-tip="${esc(i.l)}: ${fmt(i.v, digits)}${unit}"><span>${esc(i.l)}</span>
+    <div class="t"><div class="f" style="width:${Math.max(.6, i.v / m * 100)}%;${i.c || color ? "background:" + (i.c || color) : ""}"></div></div><span class="v">${i.txt || fmt(i.v, digits) + unit}</span></div>`).join("")}</div>`;
+}
+function pager(id, total, state, per, rerender) {
+  const pages = Math.max(1, Math.ceil(total / per));
+  state.page = Math.min(state.page, pages - 1);
+  setTimeout(() => {
+    const p = $(`#${id}-prev`), n = $(`#${id}-next`);
+    if (p) p.onclick = () => { state.page--; rerender(); };
+    if (n) n.onclick = () => { state.page++; rerender(); };
+  });
+  return `<div class="pager"><span>${fmt(total)} rows</span><button id="${id}-prev" ${state.page ? "" : "disabled"}>Previous</button><span>${state.page + 1} of ${pages}</span><button id="${id}-next" ${state.page < pages - 1 ? "" : "disabled"}>Next</button></div>`;
+}
+
+const views = {};
+
+/* ---------- books ---------- */
+const CODE = {
+  kept_customer: ["Kept: customer relationship", "good"], kept_open_deal: ["Kept: open deal", "good"], kept_recent: ["Kept: worked in the last 60 days", "good"],
+  kept_rebalanced: ["Kept after rebalancing", "good"], held_open_deal: ["Held until its deal closes", "warn"],
+  assigned_unowned: ["Assigned: had no owner", "acc"], moved_owner_left: ["Moved: owner left", "acc"], moved_wrong_cell: ["Moved: wrong segment or region", "acc"],
+  moved_family: ["Moved: joins its family's owner", "acc"], moved_dormant: ["Moved: untouched, rebalanced", "acc"],
+};
+let bState = { q: "", code: "", page: 0 };
+views.books = () => {
+  const b = R.books, be = b.before, af = b.after;
+  const aes = S.reps.filter(r => r.role === "AE" && r.active);
+  const cells = {};
+  aes.forEach(r => (cells[r.segment + " " + r.region] ||= []).push(r));
+  const order = ["Enterprise", "Mid-market", "Commercial"];
+  const cellKeys = Object.keys(cells).sort((x, y) => order.indexOf(x.split(" ")[0]) - order.indexOf(y.split(" ")[0]));
+  const segMax = {};
+  aes.forEach(r => segMax[r.segment] = Math.max(segMax[r.segment] || 0, r.before_potential || 0, r.after_potential || 0));
+  const chart = cellKeys.map(k => {
+    const reps = cells[k].sort((x, y) => y.after_potential - x.after_potential);
+    const m = segMax[reps[0].segment] * 1.04, avg = reps.reduce((s, r) => s + r.after_potential, 0) / reps.length;
+    const x = v => (v / m * 100).toFixed(2) + "%";
+    return `<div class="cell"><h4>${k}<span>${reps.length} rep${reps.length > 1 ? "s" : ""}</span></h4>
+      ${reps.map(r => `<div class="rep"><span class="nm">${esc(r.name)}</span><div class="track">
+        <span class="avg" style="left:${x(avg)}"></span>
+        <span class="ln" style="left:${x(Math.min(r.before_potential, r.after_potential))};width:calc(${x(Math.abs(r.after_potential - r.before_potential))})"></span>
+        <span class="b" style="left:${x(r.before_potential)}" data-tip="${esc(r.name)} before: ${usd(r.before_potential)} open potential, ${r.before_any} accounts"></span>
+        <span class="a" style="left:${x(r.after_potential)}" data-tip="${esc(r.name)} after: ${usd(r.after_potential)} open potential, ${r.after_accounts} accounts"></span>
+      </div></div>`).join("")}</div>`;
+  }).join("");
+  const codes = Object.entries(b.by_code).sort((x, y) => y[1] - x[1]);
+  const departed = R.org.departed.map(who).join(" and ");
+  return `
+  <h1>Books that are fair, whole, and still worked</h1>
+  <p class="lede">The current books were carved years ago and drifted: accounts grew out of their segment, ${esc(departed)} left,
+  families were split across reps, and a few reps hold far more potential than they work. The carve gives every account one owner in its own
+  segment and region, keeps every family together, balances open potential, and leaves live relationships where they are.</p>
+  <div class="grid g5 kpis">
+    <div class="card kpi"><div class="v"><s>${be.potential_cv}</s>${af.potential_cv}</div><div class="l">spread of open potential between reps in the same cell (coefficient of variation)</div></div>
+    <div class="card kpi"><div class="v"><s>${be.families_split}</s>${af.families_split}</div><div class="l">corporate families split across owners</div></div>
+    <div class="card kpi"><div class="v"><s>${fmt(be.unowned_or_orphaned)}</s>${af.unowned_or_orphaned}</div><div class="l">accounts with no owner, or an owner who left</div></div>
+    <div class="card kpi"><div class="v"><s>${fmt(be.wrong_segment_or_region)}</s>${fmt(af.wrong_segment_or_region)}</div><div class="l">in the wrong segment or region; the ${fmt(b.held_until_close)} left wait for an open deal to close</div></div>
+    <div class="card kpi"><div class="v">${b.customers_with_eligible_owner_kept.kept}/${b.customers_with_eligible_owner_kept.of}</div><div class="l">customers whose owner can still hold them, kept</div></div>
+  </div>
+  <section class="block card">
+    <div class="head"><h2>Open potential per rep, before and after</h2>
+      <div class="legend"><span><i style="background:var(--before)"></i>Current book</span><span><i style="background:var(--accent)"></i>Proposed book</span><span><i style="border:1px dashed var(--muted);border-radius:0;width:0;height:12px;margin-right:8px"></i>Cell average</span></div></div>
+    <div class="carve">${chart}</div>
+    <p class="note">Each row is a rep; the line is how far the carve moves them. Scales are shared within a segment. Reps far right before the carve
+    were holding accounts they had not touched; reps far left had almost nothing to sell into.</p>
+  </section>
+  <section class="block grid g2">
+    <div class="card"><h3>What happened to each account</h3>${bars(codes.map(([k, v]) => ({ l: CODE[k][0], v, c: CODE[k][1] === "good" ? "var(--good)" : CODE[k][1] === "warn" ? "var(--warn)" : "var(--accent)" })))}
+      <p class="note">${fmt(b.moved)} of ${fmt(S.accounts.length)} accounts change owner. The Salesforce file sets <span class="mono">OwnerId</span> and writes the reason to
+      <span class="mono">Carve_Reason__c</span>, so a rep who loses an account can see why. ${b.orphan_deals_reassigned} open deals owned by departed reps move with their accounts.</p></div>
+    <div class="card"><h3>When someone leaves mid-year</h3>
+      <p style="margin:0 0 12px;color:var(--ink2)">A full re-carve would move ${fmt(b.departure.full_recarve_would_move)} accounts. When ${esc(who(b.departure.rep))} leaves,
+      only the ${fmt(b.departure.accounts_moved)} accounts they own or were about to inherit move, family by family, each to the peer in the same cell carrying the least potential. Nobody else's book changes.</p>
+      <table><tbody>
+        <tr><td>Accounts that move</td><td class="r num">${fmt(b.departure.accounts_moved)}</td></tr>
+        <tr><td>Other reps whose book changes</td><td class="r num">0 outside the cell</td></tr>
+        <tr><td>Families split by the hand-off</td><td class="r num">0</td></tr>
+      </tbody></table></div>
+  </section>
+  <section class="block card">
+    <div class="controls"><input type="search" id="bq" placeholder="Search accounts or reps" value="${esc(bState.q)}" aria-label="Search accounts">
+      <select id="bcode" aria-label="Filter by outcome"><option value="">Every outcome</option>${Object.entries(CODE).map(([k, [l]]) => `<option value="${k}" ${bState.code === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    <div class="wrap" id="btable"></div>
+  </section>`;
+};
+function renderBooks() {
+  const q = bState.q.toLowerCase();
+  const rows = S.accounts.filter(a => (!bState.code || a.code === bState.code) &&
+    (!q || a.n.toLowerCase().includes(q) || who(a.from).toLowerCase().includes(q) || who(a.to).toLowerCase().includes(q)));
+  const per = 14, slice = rows.slice(bState.page * per, bState.page * per + per);
+  $("#btable").innerHTML = `<table><thead><tr><th>Account</th><th>Segment and region</th><th class="r">Open potential</th><th>Now</th><th>After the carve</th><th>Why</th></tr></thead><tbody>
+    ${slice.map(a => `<tr><td>${esc(a.n)}${a.cust ? ' <span class="pill good">customer</span>' : ""}${a.par ? `<div class="muted" style="font-size:12px">part of ${esc(ACC[a.par]?.n)}</div>` : ""}</td>
+      <td>${a.seg} ${a.reg}</td><td class="r num">${usd(a.pot)}</td><td>${esc(who(a.from))}${a.from && !REP[a.from].active ? ' <span class="pill bad">left</span>' : ""}</td>
+      <td>${esc(who(a.to))}${a.next ? `<div class="muted" style="font-size:12px">then ${esc(who(a.next))}</div>` : ""}</td>
+      <td><span class="pill ${CODE[a.code][1]}">${CODE[a.code][0]}</span></td></tr>`).join("")}
+  </tbody></table>${pager("bp", rows.length, bState, per, renderBooks)}`;
+}
+function wireBooks() {
+  $("#bq").oninput = e => { bState.q = e.target.value; bState.page = 0; renderBooks(); };
+  $("#bcode").onchange = e => { bState.code = e.target.value; bState.page = 0; renderBooks(); };
+  renderBooks();
+}
+
+/* ---------- rules of engagement ---------- */
+let rState = { rule: "", page: 0 };
+const OUT = { routed: "plain", kept: "plain", claimed: "acc", rejected: "warn", reassigned: "warn", lapsed: "acc", to_manager: "bad", created: "good" };
+views.roe = () => {
+  const s = R.roe, rules = S.rules.rules;
+  return `
+  <h1>Who owns it, decided by a rule anyone can read</h1>
+  <p class="lede">Every inbound lead, claim, Clay signal, partner referral and opportunity is routed by the rules in <span class="mono">config/roe.yaml</span>,
+  first match wins, with the rule and the reason stored next to the decision. Replayed over the ${fmt(s.events)} events of the last 90 days,
+  starting from the books as they were.</p>
+  <div class="grid g4 kpis">
+    <div class="card kpi"><div class="v">${pct(s.decided_by_rule_pct, 1)}</div><div class="l">decided by a rule; ${s.to_manager} near-simultaneous claims went to a manager</div></div>
+    <div class="card kpi"><div class="v">${fmt(s.claims_rejected)}</div><div class="l">claims refused, each with the owner and the reason</div></div>
+    <div class="card kpi"><div class="v">${fmt(s.opps_reassigned)}</div><div class="l">opportunities created by a non-owner moved to the owner, with sourcing credit kept</div></div>
+    <div class="card kpi"><div class="v">${fmt(s.lapsed_reclaimed)}</div><div class="l">accounts released from owners who had not worked them in 90 days</div></div>
+  </div>
+  <section class="block grid g2" style="grid-template-columns: 1.1fr 1fr">
+    <div class="card"><h3>The rules, in the order they are checked</h3>
+      ${rules.map((r, i) => `<div class="rule-row"><span class="ix">${String(i + 1).padStart(2, "0")}</span><div><b>${esc(r.name)}</b><p>${esc(r.says)}</p></div><span class="n" data-tip="decisions made by this rule">${fmt(s.by_rule[r.id] || 0)}</span></div>`).join("")}
+    </div>
+    <div class="card"><h3>Outcomes</h3>${bars(Object.entries(s.by_outcome).sort((a, b) => b[1] - a[1]).map(([l, v]) => ({ l: l.replace("_", " "), v })))}
+      <p class="note">Thresholds (90 days dormant, 14-day SDR claims, 30-day partner protection, one-hour tie window) live in the same file, so changing them is a reviewed pull request.</p>
+      <h3 style="margin-top:22px">Sent to a manager</h3>
+      <table><tbody>${S.decisions.filter(d => d.outcome === "to_manager").slice(0, 8).map(d => `<tr><td>${esc(ACC[d.account_id]?.n)}</td><td class="muted">${esc(d.why.replace(/R\d\d|S\d\d/g, m => who(m)))}</td></tr>`).join("")}</tbody></table></div>
+  </section>
+  <section class="block card">
+    <div class="controls">${["", ...rules.map(r => r.id)].map(id => `<button class="chip" data-rule="${id}" aria-pressed="${rState.rule === id}">${id ? rules.find(r => r.id === id).name : "Every rule"}</button>`).join("")}</div>
+    <div class="wrap" id="rtable"></div>
+  </section>`;
+};
+function renderRoe() {
+  const rows = S.decisions.filter(d => !rState.rule || d.rule === rState.rule).slice().reverse();
+  const per = 14, slice = rows.slice(rState.page * per, rState.page * per + per);
+  $("#rtable").innerHTML = `<table><thead><tr><th>When</th><th>Event</th><th>Account</th><th>Outcome</th><th>Owner</th><th>Why</th></tr></thead><tbody>
+    ${slice.map(d => `<tr><td class="mono">${d.ts.replace("T", " ")}</td><td>${d.type.replace(/_/g, " ")}${d.by ? `<div class="muted" style="font-size:12px">by ${esc(who(d.by))}</div>` : ""}</td>
+      <td>${esc(ACC[d.account_id]?.n || "new company")}</td><td><span class="pill ${OUT[d.outcome]}">${d.outcome.replace("_", " ")}</span></td><td>${esc(d.to ? who(d.to) : "—")}</td>
+      <td class="muted" style="max-width:44ch">${esc(d.why.replace(/\b(R\d\d|S\d\d)\b/g, m => who(m)))}</td></tr>`).join("")}
+  </tbody></table>${pager("rp", rows.length, rState, per, renderRoe)}`;
+}
+function wireRoe() {
+  document.querySelectorAll("[data-rule]").forEach(b => b.onclick = () => {
+    rState = { rule: b.dataset.rule, page: 0 };
+    document.querySelectorAll("[data-rule]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.rule === rState.rule)));
+    renderRoe();
+  });
+  renderRoe();
+}
+
+/* ---------- pipeline ---------- */
+const FLAG = { stalled: "Stalled in stage", slipped: "Close date pushed twice or more", past_due: "Past its close date", no_next_step: "No next step",
+  single_threaded: "One contact, late stage", quiet: "No activity in 3 weeks", owner_left: "Owner has left" };
+let pState = { page: 0 };
+views.pipeline = () => {
+  const p = R.pipeline, cov = S.coverage.slice().sort((a, b) => a.coverage - b.coverage);
+  const max = Math.max(...cov.map(c => c.coverage), 3.5);
+  const W = 100;
+  const chart = `<div class="bars">${cov.map(c => `<div class="bar" data-tip="${esc(c.name)}: ${usd(c.pipeline_90d)} closing in 90 days against ${usd(c.quarter_quota)} quarterly quota">
+      <span>${esc(c.name)} <span class="muted">${c.segment[0]}${c.segment === "Mid-market" ? "M" : ""}, ${c.region}</span></span>
+      <div class="t"><div class="f" style="width:${Math.max(.6, c.coverage / max * 100)}%;background:${c.coverage < 3 ? "var(--warn)" : "var(--accent)"}"></div>
+      <span style="position:absolute;top:-3px;bottom:-3px;left:${3 / max * 100}%;border-left:1.5px solid var(--ink)"></span></div>
+      <span class="v">${c.coverage.toFixed(1)}×</span></div>`).join("")}</div>`;
+  return `
+  <h1>Which deals are stuck, and who needs pipeline</h1>
+  <p class="lede">Seven plain flags, each something a manager can check in the CRM, and coverage as pipeline closing in the next 90 days over
+  the quarter's quota. The flags are SQL over the opportunity table, so the forecast call starts from the list instead of hunting for it.</p>
+  <div class="grid g4 kpis">
+    <div class="card kpi"><div class="v">${fmt(p.open_deals)}</div><div class="l">open deals worth ${usd(p.open_usd)}</div></div>
+    <div class="card kpi"><div class="v">${fmt(p.at_risk)}</div><div class="l">deals scoring under 60 of 100, worth ${usd(p.at_risk_usd)}</div></div>
+    <div class="card kpi"><div class="v">${p.reps_under_3x} of ${S.coverage.length}</div><div class="l">reps under 3× coverage for the next 90 days</div></div>
+    <div class="card kpi"><div class="v">${p.flags.owner_left}</div><div class="l">open deals still on the names of reps who left</div></div>
+  </div>
+  <section class="block grid g2">
+    <div class="card"><h3>Coverage by rep</h3>${chart}<p class="note">Black line: 3× coverage. Amber: under it.</p></div>
+    <div class="card"><h3>Why deals are flagged</h3>${bars(Object.entries(p.flags).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ l: FLAG[k], v })))}
+      <p class="note">Health starts at 100 and loses 15 to 30 points per flag. Stalled means longer in its stage than three in four open deals there.</p></div>
+  </section>
+  <section class="block card"><h3>Deals at risk</h3><div class="wrap" id="ptable"></div></section>`;
+};
+function renderPipe() {
+  const rows = S.deals.filter(d => d.health < 60);
+  const per = 12, slice = rows.slice(pState.page * per, pState.page * per + per);
+  $("#ptable").innerHTML = `<table><thead><tr><th>Account</th><th>Owner</th><th>Stage</th><th class="r">Amount</th><th>Close</th><th class="r">Health</th><th>Flags</th></tr></thead><tbody>
+    ${slice.map(d => `<tr><td>${esc(ACC[d.account_id]?.n)}</td><td>${esc(who(d.owner_id))}</td><td>${d.stage}</td><td class="r num">${usd(d.amount_usd)}</td><td class="mono">${d.close_date}</td>
+      <td class="r num">${d.health}</td><td>${Object.keys(FLAG).filter(k => d[k]).map(k => `<span class="pill ${k === "owner_left" || k === "past_due" ? "bad" : "warn"}" style="margin:0 4px 4px 0">${FLAG[k]}</span>`).join("")}</td></tr>`).join("")}
+  </tbody></table>${pager("pp", rows.length, pState, per, renderPipe)}`;
+}
+
+/* ---------- moments ---------- */
+let mState = { kind: "renewal", page: 0 };
+views.moments = () => {
+  const b = R.briefs;
+  const label = { renewal: "Renewals in the next 90 days", qbr: "QBRs in the next 30 days", expansion: "Near or over their plan" };
+  return `
+  <h1>Context before the moment, not after</h1>
+  <p class="lede">A brief goes to the account owner in Slack 90 days before a renewal, 30 days before a QBR, and when a customer is about to outgrow its plan.
+  Facts come from usage, deals, tickets and Clay signals. Claude writes the brief when a key is set; either way every number is checked against the facts before it is sent.</p>
+  <div class="grid g4 kpis">
+    ${Object.entries(label).map(([k, l]) => `<div class="card kpi"><div class="v">${fmt(b.by_kind[k] || 0)}</div><div class="l">${l}</div></div>`).join("")}
+    <div class="card kpi"><div class="v">${b.failed_check}</div><div class="l">briefs that failed the number check this run; written by ${Object.keys(b.by_writer).join(", ")}</div></div>
+  </div>
+  <section class="block">
+    <div class="controls">${Object.entries(label).map(([k, l]) => `<button class="chip" data-kind="${k}" aria-pressed="${mState.kind === k}">${l}</button>`).join("")}</div>
+    <div id="mlist"></div>
+  </section>`;
+};
+function renderMoments() {
+  const rows = S.briefs.filter(b => b.kind === mState.kind).sort((a, b) => a.days_until - b.days_until);
+  const per = 9, slice = rows.slice(mState.page * per, mState.page * per + per);
+  $("#mlist").innerHTML = `<div class="grid g3">${slice.map(b => `<div class="slack"><div class="who"><span>To ${esc(who(b.owner_id))}</span><span>${b.kind === "expansion" ? "now" : b.days_until === 0 ? "today" : "in " + b.days_until + " days"}</span></div>
+    <b>${esc(b.headline)}</b><ul>${b.bullets.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="ns"><strong>Next step:</strong> ${esc(b.next_step)}</div></div>`).join("")}</div>
+    ${pager("mp", rows.length, mState, per, renderMoments)}`;
+}
+function wireMoments() {
+  document.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => {
+    mState = { kind: b.dataset.kind, page: 0 };
+    document.querySelectorAll("[data-kind]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.kind === mState.kind)));
+    renderMoments();
+  });
+  renderMoments();
+}
+
+/* ---------- intake ---------- */
+views.intake = () => {
+  const t = R.intake, reqs = S.intake;
+  const dec = { "This quarter": "good", "Next quarter": "plain", Merged: "acc", Declined: "warn" };
+  const planned = reqs.filter(r => r.decision === "This quarter");
+  return `
+  <h1>Saying yes to the right ten things</h1>
+  <p class="lede">Every request from sales leadership gets the same score: seller hours given back per quarter, weighted by how directly it touches revenue
+  and how sure we are, divided by engineering weeks. Duplicates are merged, and requests with no business owner, one beneficiary, or no time saved
+  are declined with the reason written down. The quarter fills by score until capacity runs out.</p>
+  <div class="grid g4 kpis">
+    <div class="card kpi"><div class="v">${t.counts["This quarter"]}</div><div class="l">requests in this quarter's plan</div></div>
+    <div class="card kpi"><div class="v">${fmt(t.seller_hours_back)}</div><div class="l">seller hours a quarter they are expected to give back</div></div>
+    <div class="card kpi"><div class="v">${t.weeks_planned} of ${t.weeks_available}</div><div class="l">engineering weeks used; 4 engineers, half their time on the roadmap</div></div>
+    <div class="card kpi"><div class="v">${t.counts.Declined + t.counts.Merged}</div><div class="l">declined or merged, each with a written reason</div></div>
+  </div>
+  <section class="block card"><h3>The quarter, by engineering weeks</h3>
+    <div class="capacity">${planned.map((r, i) => `<div style="width:${r.effort_weeks / t.weeks_available * 100}%;background:var(--accent);opacity:${1 - i * .06}" data-tip="${esc(r.title)}: ${r.effort_weeks} weeks"></div>`).join("")}</div>
+    <p class="note">${t.weeks_available - t.weeks_planned} weeks stay unplanned for the requests that will arrive mid-quarter.</p></section>
+  <section class="block card wrap"><table><thead><tr><th>Request</th><th>From</th><th class="r">Seller hours / quarter</th><th class="r">Weeks</th><th class="r">Score</th><th>Decision</th><th>Why</th></tr></thead><tbody>
+    ${reqs.map(r => `<tr><td><b style="font-weight:500">${esc(r.title)}</b><div class="muted" style="font-size:12px">${esc(r.ask)}</div></td><td>${esc(r.requester)}</td>
+      <td class="r num">${fmt(r.seller_hours_per_quarter)}</td><td class="r num">${r.effort_weeks}</td><td class="r num">${fmt(r.score, 1)}</td>
+      <td><span class="pill ${dec[r.decision]}">${r.decision}</span></td><td class="muted" style="max-width:34ch">${esc(r.why)}</td></tr>`).join("")}
+  </tbody></table></section>
+  <p class="note">The scoring inputs (hours saved, confidence, effort) are estimates written with the requester; the point is that every request is weighed the same way and every "no" has a reason.</p>`;
+};
+
+function route() {
+  const v = (location.hash || "#books").slice(1), name = views[v] ? v : "books";
+  $("#main").innerHTML = `<div class="view">${views[name]()}</div>`;
+  document.querySelectorAll("nav.tabs a").forEach(a => a.getAttribute("href") === "#" + name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (name === "books") wireBooks();
+  if (name === "roe") wireRoe();
+  if (name === "pipeline") renderPipe();
+  if (name === "moments") wireMoments();
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

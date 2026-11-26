@@ -1,0 +1,404 @@
+[
+{
+"rep_id": "R01",
+"name": "Kofi Rossi",
+"role": "AE",
+"segment": "Enterprise",
+"region": "NA East",
+"start_date": "2022-11-15",
+"active": true,
+"quota_usd": 1600000
+},
+{
+"rep_id": "R02",
+"name": "Ivan Varga",
+"role": "AE",
+"segment": "Enterprise",
+"region": "NA East",
+"start_date": "2025-02-28",
+"active": true,
+"quota_usd": 1600000
+},
+{
+"rep_id": "R03",
+"name": "Axel Novak",
+"role": "AE",
+"segment": "Enterprise",
+"region": "NA East",
+"start_date": "2022-04-18",
+"active": true,
+"quota_usd": 1600000
+},
+{
+"rep_id": "R04",
+"name": "Axel Costa",
+"role": "AE",
+"segment": "Enterprise",
+"region": "NA West",
+"start_date": "2025-09-17",
+"active": true,
+"quota_usd": 1600000
+},
+{
+"rep_id": "R05",
+"name": "Emil Costa",
+"role": "AE",
+"segment": "Enterprise",
+"region": "NA West",
+"start_date": "2025-06-01",
+"active": true,
+"quota_usd": 1600000
+},
+{
+"rep_id": "R06",
+"name": "Sam Okafor",
+"role": "AE",
+"segment": "Enterprise",
+"region": "EMEA",
+"start_date": "2024-08-29",
+"active": true,
+"quota_usd": 1600000
+},
+{
+"rep_id": "R07",
+"name": "Vera Rossi",
+"role": "AE",
+"segment": "Enterprise",
+"region": "EMEA",
+"start_date": "2026-05-09",
+"active": true,
+"quota_usd": 1600000
+},
+{
+"rep_id": "R08",
+"name": "Elena Brennan",
+"role": "AE",
+"segment": "Enterprise",
+"region": "APAC",
+"start_date": "2025-06-08",
+"active": true,
+"quota_usd": 1600000
+},
+{
+"rep_id": "R09",
+"name": "Diego Rossi",
+"role": "AE",
+"segment": "Mid-market",
+"region": "NA East",
+"start_date": "2022-08-07",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R10",
+"name": "Ivan Mensah",
+"role": "AE",
+"segment": "Mid-market",
+"region": "NA East",
+"start_date": "2024-04-06",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R11",
+"name": "Diego Weber",
+"role": "AE",
+"segment": "Mid-market",
+"region": "NA East",
+"start_date": "2023-09-17",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R12",
+"name": "Tara Tanaka",
+"role": "AE",
+"segment": "Mid-market",
+"region": "NA East",
+"start_date": "2023-02-07",
+"active": false,
+"quota_usd": 900000,
+"end_date": "2026-09-25"
+},
+{
+"rep_id": "R13",
+"name": "Clara Okafor",
+"role": "AE",
+"segment": "Mid-market",
+"region": "NA West",
+"start_date": "2025-11-14",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R14",
+"name": "Aisha Tanaka",
+"role": "AE",
+"segment": "Mid-market",
+"region": "NA West",
+"start_date": "2022-03-16",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R15",
+"name": "Priya Ahmed",
+"role": "AE",
+"segment": "Mid-market",
+"region": "NA West",
+"start_date": "2025-11-02",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R16",
+"name": "Iris Weber",
+"role": "AE",
+"segment": "Mid-market",
+"region": "EMEA",
+"start_date": "2024-06-28",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R17",
+"name": "Tara Reyes",
+"role": "AE",
+"segment": "Mid-market",
+"region": "EMEA",
+"start_date": "2025-09-10",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R18",
+"name": "Diego Fischer",
+"role": "AE",
+"segment": "Mid-market",
+"region": "EMEA",
+"start_date": "2022-02-21",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R19",
+"name": "Yara Moreau",
+"role": "AE",
+"segment": "Mid-market",
+"region": "APAC",
+"start_date": "2022-05-14",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R20",
+"name": "Owen Novak",
+"role": "AE",
+"segment": "Mid-market",
+"region": "APAC",
+"start_date": "2022-12-18",
+"active": true,
+"quota_usd": 900000
+},
+{
+"rep_id": "R21",
+"name": "Vera Moreau",
+"role": "AE",
+"segment": "Commercial",
+"region": "NA East",
+"start_date": "2026-01-20",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "R22",
+"name": "Iris Fischer",
+"role": "AE",
+"segment": "Commercial",
+"region": "NA East",
+"start_date": "2023-08-10",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "R23",
+"name": "Theo Novak",
+"role": "AE",
+"segment": "Commercial",
+"region": "NA East",
+"start_date": "2024-10-29",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "R24",
+"name": "Elena Nakamura",
+"role": "AE",
+"segment": "Commercial",
+"region": "NA East",
+"start_date": "2024-06-11",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "R25",
+"name": "Jonah Osei",
+"role": "AE",
+"segment": "Commercial",
+"region": "NA West",
+"start_date": "2024-03-17",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "R26",
+"name": "Emil Park",
+"role": "AE",
+"segment": "Commercial",
+"region": "NA West",
+"start_date": "2024-12-15",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "R27",
+"name": "Tara Park",
+"role": "AE",
+"segment": "Commercial",
+"region": "NA West",
+"start_date": "2025-04-01",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "R28",
+"name": "Priya Moreau",
+"role": "AE",
+"segment": "Commercial",
+"region": "EMEA",
+"start_date": "2025-11-06",
+"active": false,
+"quota_usd": 480000,
+"end_date": "2026-10-26"
+},
+{
+"rep_id": "R29",
+"name": "Tara Okafor",
+"role": "AE",
+"segment": "Commercial",
+"region": "EMEA",
+"start_date": "2023-12-26",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "R30",
+"name": "Tom Nakamura",
+"role": "AE",
+"segment": "Commercial",
+"region": "EMEA",
+"start_date": "2023-05-19",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "R31",
+"name": "Asha Brennan",
+"role": "AE",
+"segment": "Commercial",
+"region": "APAC",
+"start_date": "2023-07-15",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "R32",
+"name": "Rafa Weber",
+"role": "AE",
+"segment": "Commercial",
+"region": "APAC",
+"start_date": "2023-08-15",
+"active": true,
+"quota_usd": 480000
+},
+{
+"rep_id": "S01",
+"name": "Kofi Varga",
+"role": "SDR",
+"segment": null,
+"region": "NA East",
+"start_date": "2025-10-06",
+"active": true,
+"quota_usd": 0
+},
+{
+"rep_id": "S02",
+"name": "Zoe Osei",
+"role": "SDR",
+"segment": null,
+"region": "NA East",
+"start_date": "2024-08-08",
+"active": true,
+"quota_usd": 0
+},
+{
+"rep_id": "S03",
+"name": "Rafa Silva",
+"role": "SDR",
+"segment": null,
+"region": "NA West",
+"start_date": "2026-01-19",
+"active": true,
+"quota_usd": 0
+},
+{
+"rep_id": "S04",
+"name": "Lukas Haddad",
+"role": "SDR",
+"segment": null,
+"region": "NA West",
+"start_date": "2026-07-22",
+"active": true,
+"quota_usd": 0
+},
+{
+"rep_id": "S05",
+"name": "Hana Rossi",
+"role": "SDR",
+"segment": null,
+"region": "EMEA",
+"start_date": "2025-09-09",
+"active": true,
+"quota_usd": 0
+},
+{
+"rep_id": "S06",
+"name": "Kofi Duarte",
+"role": "SDR",
+"segment": null,
+"region": "EMEA",
+"start_date": "2026-08-21",
+"active": true,
+"quota_usd": 0
+},
+{
+"rep_id": "S07",
+"name": "Asha Duarte",
+"role": "SDR",
+"segment": null,
+"region": "APAC",
+"start_date": "2026-01-23",
+"active": true,
+"quota_usd": 0
+},
+{
+"rep_id": "S08",
+"name": "Ivan Haddad",
+"role": "SDR",
+"segment": null,
+"region": "APAC",
+"start_date": "2024-08-29",
+"active": true,
+"quota_usd": 0
+}
+]

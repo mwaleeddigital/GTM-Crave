@@ -1,0 +1,46 @@
+# Rules of engagement. Evaluated top to bottom; the first rule that applies decides.
+# Changing who wins an account is a pull request against this file, not a Slack thread.
+
+settings:
+  dormant_days: 90          # an owner who hasn't touched a prospect in this long loses it
+  sdr_claim_days: 14        # an SDR claim lapses unless it produces an opportunity
+  partner_protect_days: 30  # a partner-referred account can't be claimed by anyone else
+  tie_window_minutes: 60    # two claims this close together go to a manager instead
+
+rules:
+  - id: customer
+    name: Customers stay with their owner
+    applies_to: [inbound_lead, clay_signal, partner_referral, sdr_claim, ae_claim, opp_created]
+    says: A paying customer is always routed to its account owner. If the owner has left, it goes to the cell's next rep.
+  - id: family
+    name: Subsidiaries follow the parent
+    applies_to: [inbound_lead, clay_signal, partner_referral, sdr_claim, ae_claim, opp_created]
+    says: If the account's ultimate parent has an active owner, the parent's owner wins.
+  - id: partner_protection
+    name: Partner referrals are protected
+    applies_to: [sdr_claim, ae_claim]
+    says: For 30 days after a partner referral, nobody else can claim the account.
+  - id: tie
+    name: Simultaneous claims go to a manager
+    applies_to: [sdr_claim, ae_claim]
+    says: Two claims on the same account within an hour are not decided by speed. The first claim is undone and a manager picks.
+  - id: active_owner
+    name: An active owner keeps the account
+    applies_to: [inbound_lead, clay_signal, partner_referral, sdr_claim, ae_claim, opp_created]
+    says: An owner who touched the account in the last 90 days, or has an open opportunity on it, keeps it. Claims are rejected and opportunities created by someone else move to the owner, with sourcing credit to the creator.
+  - id: lapsed
+    name: Use it or lose it
+    applies_to: [inbound_lead, clay_signal, partner_referral, sdr_claim, ae_claim, opp_created]
+    says: An owner with no touch in 90 days and no open opportunity loses the account. A claim takes it; otherwise it is routed round robin in its segment and region, and the old owner is told.
+  - id: unowned
+    name: Unowned accounts are claimable
+    applies_to: [sdr_claim, ae_claim]
+    says: The first valid claim wins. An AE can only claim inside their own segment and region; an SDR's claim lasts 14 days unless it creates an opportunity.
+  - id: new_company
+    name: Companies we don't know yet
+    applies_to: [inbound_lead]
+    says: An inbound lead from an unknown domain creates an account, goes to Clay for enrichment, and is worked by the region's SDRs until it is segmented.
+  - id: route
+    name: Everything else is routed round robin
+    applies_to: [inbound_lead, clay_signal, partner_referral, opp_created]
+    says: Routed to the rep in the account's segment and region with the most room, measured by open potential against the cell average.
